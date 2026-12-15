@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mengenal Kekayaan Seni Pertunjukan Indonesia - Video Interaktif SD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F59E0B;
+      --gold-light: #FEF3C7;
+      --maroon: #881337;
+      --maroon-dark: #4C0519;
+      --cream: #FFFBEB;
+      --tosca: #0D9488;
+      --tosca-light: #CCFBF1;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: radial-gradient(circle at top, #5c0a22 0%, #2a0410 100%);
+      color: #1F2937;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi Halus Panggung & Karakter */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+      50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+    @keyframes starPop {
+      0% { transform: scale(0.3) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes clapHands {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.15) rotate(-8deg); }
+      50% { transform: scale(0.95) rotate(6deg); }
+      75% { transform: scale(1.12) rotate(-4deg); }
+    }
+
+    .animate-float { animation: floatSlow 3.5s ease-in-out infinite; }
+    .animate-sway { animation: sway 4s ease-in-out infinite; transform-origin: bottom center; }
+    .animate-pulse-glow { animation: pulseGlow 2.2s infinite; }
+    .animate-star { animation: starPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .slide-enter { animation: slideFadeIn 0.45s ease-out forwards; }
+    .animate-clap { animation: clapHands 0.45s ease-in-out; }
+
+    /* Ornamen Tirai & Panggung */
+    .curtain-top {
+      background: repeating-linear-gradient(
+        90deg,
+        #9F1239 0px,
+        #881337 24px,
+        #BE123C 48px
+      );
+      border-bottom: 5px solid #F59E0B;
+    }
+
+    /* Transisi Kamera / Zoom & Pan Panggung Nusantara per Cut */
+    #nusantaraStageSvg {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+      transform-origin: center center;
+    }
+
+    .stage-focus-full {
+      transform: scale(1) translate(0%, 0%);
+      filter: brightness(1);
+    }
+
+    .stage-focus-soft {
+      transform: scale(1.04) translate(0%, -1%);
+      filter: brightness(0.92);
+    }
+
+    .stage-focus-saman {
+      transform: scale(1.48) translate(22%, -4%);
+      filter: brightness(1);
+    }
+
+    .stage-focus-wayang {
+      transform: scale(1.52) translate(0%, -2%);
+      filter: brightness(1);
+    }
+
+    .stage-focus-gamelan {
+      transform: scale(1.48) translate(-22%, -4%);
+      filter: brightness(1);
+    }
+
+    .stage-focus-children {
+      transform: scale(1.32) translate(0%, -14%);
+      filter: brightness(1);
+    }
+
+    /* Hotspot SVG di Panggung */
+    .stage-hotspot {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    .stage-hotspot:hover {
+      filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.95));
+    }
+
+    @keyframes blencongFlicker {
+      0%, 100% { opacity: 0.92; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .blencong-glow {
+      animation: blencongFlicker 2.2s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Interactive Hotspot & Cards */
+    .interactive-card {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .interactive-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+    .interactive-card:active {
+      transform: scale(0.97);
+    }
+
+    /* Custom Scrollbar for small screens if needed */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #2a0410; }
+    ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6 select-none">
+
+  <!-- Wrapper Utama Pemutar Video Interaktif -->
+  <div class="w-full max-w-5xl bg-amber-50 rounded-3xl shadow-2xl border-4 border-amber-400 overflow-hidden flex flex-col">
+
+    <!-- Header Pemutar Video -->
+    <header class="bg-gradient-to-r from-rose-950 via-rose-900 to-rose-950 text-amber-50 px-4 py-2.5 sm:px-6 flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-400">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-rose-950 font-display font-bold text-lg shadow">
+          🎭
+        </span>
+        <div>
+          <h1 class="text-sm sm:text-base md:text-lg font-bold tracking-wide text-amber-300 leading-tight">
+            MENGENAL KEKAYAAN SENI PERTUNJUKAN INDONESIA
+          </h1>
+          <p class="text-[11px] sm:text-xs text-amber-100/80">
+            Media Pembelajaran Multimedia SD • Penulis: <span class="font-semibold text-white">Ikrimatu Rosidah</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Indikator Cut & Kontrol Audio Cepat -->
+      <div class="flex items-center gap-2">
+        <span id="cutBadge" class="px-3 py-1 rounded-full bg-teal-700 text-teal-50 text-xs font-bold border border-teal-400 shadow-sm">
+          Cut 1 / 8
+        </span>
+        <button id="btnToggleVO" onclick="toggleVoiceOver()" title="Suara Narasi (Voice Over)"
+          class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold flex items-center gap-1 transition">
+          <span id="iconVO">🗣️</span>
+          <span class="hidden sm:inline" id="labelVO">Narasi ON</span>
+        </button>
+        <button id="btnToggleMusic" onclick="toggleBackgroundMusic()" title="Musik Latar Gamelan"
+          class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 text-xs font-bold flex items-center gap-1 transition">
+          <span id="iconMusic">🎵</span>
+          <span class="hidden sm:inline" id="labelMusic">Musik ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Layar Panggung Utama (Viewport Video 16:9 Adaptif) -->
+    <main id="stageViewport" class="relative w-full min-h-[450px] sm:min-h-[510px] md:min-h-[550px] bg-[#2c150c] flex flex-col justify-between overflow-hidden">
+      
+      <!-- LATAR BELAKANG ILUSTRASI VEKTOR PANGGUNG PERTUNJUKAN NUSANTARA (Sesuai Gambar Referensi) -->
+      <div class="absolute inset-0 z-0 overflow-hidden pointer-events-auto">
+        <svg id="nusantaraStageSvg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" class="w-full h-full stage-focus-full">
+          <defs>
+            <!-- Gradien Langit/Latar Panggung Biru Malam Hangat -->
+            <linearGradient id="stageBgGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E3A5F"/>
+              <stop offset="55%" stop-color="#2B4C7E"/>
+              <stop offset="100%" stop-color="#4A2511"/>
+            </linearGradient>
+
+            <!-- Gradien Bingkai Ukiran Kayu -->
+            <linearGradient id="woodCarveGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#B47B44"/>
+              <stop offset="50%" stop-color="#8C5828"/>
+              <stop offset="100%" stop-color="#5E3714"/>
+            </linearGradient>
+
+            <!-- Gradien Lantai Panggung Kayu -->
+            <linearGradient id="stageFloorGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D99B52"/>
+              <stop offset="60%" stop-color="#B87735"/>
+              <stop offset="100%" stop-color="#784418"/>
+            </linearGradient>
+
+            <!-- Gradien Tirai Merah -->
+            <linearGradient id="redCurtainGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#881337"/>
+              <stop offset="30%" stop-color="#BE123C"/>
+              <stop offset="60%" stop-color="#9F1239"/>
+              <stop offset="100%" stop-color="#701A3C"/>
+            </linearGradient>
+
+            <!-- Gradien Kelir Wayang -->
+            <radialGradient id="kelirGlowGrad" cx="50%" cy="38%" r="55%">
+              <stop offset="0%" stop-color="#FFFDF0"/>
+              <stop offset="55%" stop-color="#FEF3C7"/>
+              <stop offset="100%" stop-color="#E5D3A3"/>
+            </radialGradient>
+
+            <!-- Gradien Sorot Lampu Panggung -->
+            <linearGradient id="spotlightCone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.48"/>
+              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+            </linearGradient>
+
+            <!-- Pola Ukiran Bunga Kayu -->
+            <pattern id="woodFloralPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+              <rect width="60" height="60" fill="none"/>
+              <circle cx="30" cy="30" r="18" fill="none" stroke="#6B3E16" stroke-width="2" opacity="0.45"/>
+              <circle cx="30" cy="30" r="6" fill="#D49B54" opacity="0.4"/>
+              <path d="M30 8 Q36 18 30 24 Q24 18 30 8 Z M30 52 Q36 42 30 36 Q24 42 30 52 Z M8 30 Q18 24 24 30 Q18 36 8 30 Z M52 30 Q42 24 36 30 Q42 36 52 30 Z" fill="#D49B54" opacity="0.35"/>
+            </pattern>
+          </defs>
+
+          <!-- 1. Latar Belakang Langit Panggung -->
+          <rect x="0" y="0" width="1200" height="675" fill="url(#stageBgGrad)"/>
+
+          <!-- Cahaya Sorot Lampu Panggung (Kiri & Kanan) -->
+          <polygon points="210,120 70,540 380,540" fill="url(#spotlightCone)"/>
+          <polygon points="990,120 820,540 1130,540" fill="url(#spotlightCone)"/>
+
+          <!-- Kilau Bintang & Partikel Emas -->
+          <g fill="#FDE68A" opacity="0.8">
+            <circle cx="150" cy="190" r="3"/><circle cx="310" cy="165" r="2.5"/><circle cx="890" cy="175" r="3"/>
+            <circle cx="1040" cy="210" r="2.5"/><circle cx="240" cy="250" r="2"/><circle cx="960" cy="245" r="2"/>
+          </g>
+
+          <!-- Awan Mega Mendung / Nusantara Biru (Kiri & Kanan) -->
+          <g fill="#4B7BB5" stroke="#93C5FD" stroke-width="2.5" opacity="0.9">
+            <path d="M135,235 Q135,210 162,210 Q175,192 200,198 Q225,192 238,212 Q262,214 260,236 Q258,252 235,252 L155,252 Q135,252 135,235 Z"/>
+            <path d="M940,235 Q940,210 967,210 Q980,192 1005,198 Q1030,192 1043,212 Q1067,214 1065,236 Q1063,252 1040,252 L960,252 Q940,252 940,235 Z"/>
+          </g>
+
+          <!-- 2. Tirai Merah Samping Kiri & Kanan -->
+          <path d="M55,70 L215,70 Q175,280 155,515 L55,515 Z" fill="url(#redCurtainGrad)" stroke="#F59E0B" stroke-width="3"/>
+          <path d="M1145,70 L985,70 Q1025,280 1045,515 L1145,515 Z" fill="url(#redCurtainGrad)" stroke="#F59E0B" stroke-width="3"/>
+          <!-- Tali Pengikat Tirai Emas -->
+          <rect x="65" y="340" width="110" height="14" rx="7" fill="#F59E0B" stroke="#78350F" stroke-width="2"/>
+          <rect x="1025" y="340" width="110" height="14" rx="7" fill="#F59E0B" stroke="#78350F" stroke-width="2"/>
+
+          <!-- 3. Gunungan Wayang Emas Dekoratif (Mengapit Kelir Tengah) -->
+          <!-- Gunungan Kiri -->
+          <g transform="translate(310, 290) scale(0.85)">
+            <path d="M55,0 C90,55 110,115 105,185 L5,185 C0,115 20,55 55,0 Z" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+            <path d="M55,18 C80,62 94,115 90,172 L20,172 C16,115 30,62 55,18 Z" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+            <line x1="55" y1="25" x2="55" y2="185" stroke="#78350F" stroke-width="3"/>
+          </g>
+          <!-- Gunungan Kanan -->
+          <g transform="translate(800, 290) scale(0.85)">
+            <path d="M55,0 C90,55 110,115 105,185 L5,185 C0,115 20,55 55,0 Z" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+            <path d="M55,18 C80,62 94,115 90,172 L20,172 C16,115 30,62 55,18 Z" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+            <line x1="55" y1="25" x2="55" y2="185" stroke="#78350F" stroke-width="3"/>
+          </g>
+
+          <!-- 4. Lantai Panggung Kayu & Dekorasi Bawah -->
+          <rect x="40" y="485" width="1120" height="135" fill="url(#stageFloorGrad)" stroke="#5E3714" stroke-width="3"/>
+          <line x1="50" y1="518" x2="1150" y2="518" stroke="#8C5828" stroke-width="2" opacity="0.6"/>
+          <line x1="50" y1="555" x2="1150" y2="555" stroke="#8C5828" stroke-width="2" opacity="0.6"/>
+
+          <!-- 5. PANGGUNG TENGAH: KELIR WAYANG KULIT, LAMPU BLENCONG & DALANG (HOTSPOT INTERAKTIF) -->
+          <g class="stage-hotspot" onclick="showInfoPopup('Pertunjukan Wayang Kulit', '🎭', 'Dalang & Kelir Wayang Kulit', 'Di tengah panggung, seorang dalang memainkan tokoh wayang kulit di depan layar putih (kelir) yang diterangi lampu blencong.', 'click')">
+            <!-- Bingkai Kayu Kelir -->
+            <rect x="395" y="245" width="410" height="235" rx="10" fill="#78350F" stroke="#F59E0B" stroke-width="4"/>
+            <!-- Layar Kelir Putih Bercahaya -->
+            <rect x="415" y="262" width="370" height="190" rx="6" fill="url(#kelirGlowGrad)" stroke="#B45309" stroke-width="2"/>
+            <!-- Tirai Merah Kecil di Dalam Bingkai Kelir -->
+            <path d="M415,262 L465,262 Q445,355 435,452 L415,452 Z" fill="#BE123C"/>
+            <path d="M785,262 L735,262 Q755,355 765,452 L785,452 Z" fill="#BE123C"/>
+            <!-- Batang Pisang (Debog) Bawah Kelir -->
+            <rect x="412" y="445" width="376" height="16" rx="6" fill="#65A30D" stroke="#365314" stroke-width="2"/>
+
+            <!-- Lampu Blencong Gantung -->
+            <line x1="600" y1="262" x2="600" y2="292" stroke="#451A03" stroke-width="3"/>
+            <circle cx="600" cy="306" r="22" fill="#FDE047" opacity="0.45" class="blencong-glow"/>
+            <path d="M590,305 L610,305 L605,316 L595,316 Z" fill="#B45309"/>
+            <ellipse cx="600" cy="300" rx="5" ry="8" fill="#F59E0B" class="blencong-glow"/>
+
+            <!-- Tokoh Wayang Kulit (Kiri & Kanan) -->
+            <!-- Wayang Utama (Gatotkaca / Arjuna) -->
+            <g transform="translate(632, 330)">
+              <path d="M22,15 C32,15 38,28 35,45 L44,68 L28,68 L26,95 L14,95 L16,68 L4,62 L12,42 C10,28 14,15 22,15 Z" fill="#92400E" stroke="#FBBF24" stroke-width="2"/>
+              <circle cx="23" cy="14" r="8" fill="#D97706" stroke="#451A03" stroke-width="1.5"/>
+              <line x1="22" y1="45" x2="22" y2="118" stroke="#451A03" stroke-width="2.5"/>
+              <line x1="42" y1="68" x2="36" y2="115" stroke="#451A03" stroke-width="2"/>
+            </g>
+            <!-- Wayang Kedua -->
+            <g transform="translate(705, 355) scale(0.82)">
+              <path d="M18,12 C28,12 32,26 28,44 L36,64 L10,64 L14,42 Z" fill="#B45309" stroke="#FDE68A" stroke-width="2"/>
+              <circle cx="19" cy="12" r="7" fill="#F59E0B"/>
+              <line x1="19" y1="40" x2="19" y2="112" stroke="#451A03" stroke-width="2.5"/>
+            </g>
+
+            <!-- Dalang Duduk Bersila Menghadap Kelir -->
+            <g transform="translate(530, 368)">
+              <!-- Alas Duduk Merah -->
+              <rect x="-5" y="96" width="88" height="14" rx="6" fill="#9F1239" stroke="#F59E0B" stroke-width="2"/>
+              <!-- Sarung Batik & Beskap Dalang -->
+              <path d="M12,52 L58,52 L68,98 L4,98 Z" fill="#292524" stroke="#1C1917" stroke-width="2"/>
+              <rect x="10" y="76" width="52" height="22" rx="4" fill="#92400E" stroke="#FBBF24" stroke-width="1.5"/>
+              <!-- Tangan Dalang Menggerakkan Wayang -->
+              <path d="M54,58 L95,50 L98,58 L54,68 Z" fill="#D97706"/>
+              <!-- Kepala & Blangkon Dalang -->
+              <circle cx="35" cy="30" r="18" fill="#E0A96D" stroke="#5C3A21" stroke-width="2"/>
+              <path d="M17,28 Q35,8 53,28 Q48,18 35,18 Q22,18 17,28 Z" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>
+              <circle cx="44" cy="29" r="2" fill="#1C1917"/>
+              <path d="M40,37 Q45,40 48,37" fill="none" stroke="#5C3A21" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- 6. SISI KIRI PANGGUNG: PENARI TARI SAMAN & PENARI KIPAS (HOTSPOT INTERAKTIF) -->
+          <g class="stage-hotspot" onclick="playClapSequence(5); showInfoPopup('Tari Tradisional Nusantara', '💃', 'Tari Saman & Tari Kipas', 'Di sisi kiri panggung, terdapat penari Tari Saman dari Aceh dengan busana hitam-emas yang duduk berbaris kompak, serta penari kipas tradisional!', 'clap')">
+            <!-- Penari Kipas Berdiri di Belakang -->
+            <g transform="translate(225, 275)">
+              <!-- Rok & Kebaya Tradisional -->
+              <path d="M18,52 L44,52 L52,135 L10,135 Z" fill="#BE123C" stroke="#FBBF24" stroke-width="2"/>
+              <path d="M18,52 L44,52 L46,85 L16,85 Z" fill="#F59E0B"/>
+              <!-- Kipas Tari -->
+              <path d="M-18,45 A24,24 0 0,1 14,32 L2,58 Z" fill="#FBBF24" stroke="#B91C1C" stroke-width="2"/>
+              <!-- Kepala & Mahkota Bunga -->
+              <circle cx="31" cy="32" r="14" fill="#F3C69F" stroke="#78350F" stroke-width="1.5"/>
+              <path d="M16,24 Q31,4 46,24 Z" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/>
+              <circle cx="27" cy="31" r="1.8" fill="#1F2937"/><circle cx="35" cy="31" r="1.8" fill="#1F2937"/>
+              <path d="M28,37 Q31,40 34,37" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+
+            <!-- 3 Penari Tari Saman Duduk Berlutut Rapat (Hitam & Emas Aceh) -->
+            <g transform="translate(115, 345)">
+              <!-- Penari Saman 1 -->
+              <g transform="translate(0, 0)">
+                <rect x="8" y="45" width="44" height="58" rx="10" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="10" y="76" width="40" height="24" rx="4" fill="#B91C1C" stroke="#FBBF24" stroke-width="1.5"/>
+                <circle cx="30" cy="26" r="15" fill="#F3C69F" stroke="#78350F" stroke-width="1.5"/>
+                <path d="M15,20 Q30,8 45,20 Z" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="25" cy="25" r="1.8" fill="#1F2937"/><circle cx="35" cy="25" r="1.8" fill="#1F2937"/>
+                <path d="M26,32 Q30,36 34,32" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <!-- Penari Saman 2 -->
+              <g transform="translate(52, 2)">
+                <rect x="8" y="45" width="44" height="58" rx="10" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="10" y="76" width="40" height="24" rx="4" fill="#B91C1C" stroke="#FBBF24" stroke-width="1.5"/>
+                <circle cx="30" cy="26" r="15" fill="#F3C69F" stroke="#78350F" stroke-width="1.5"/>
+                <path d="M15,20 Q30,8 45,20 Z" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="25" cy="25" r="1.8" fill="#1F2937"/><circle cx="35" cy="25" r="1.8" fill="#1F2937"/>
+                <path d="M26,32 Q30,36 34,32" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <!-- Penari Saman 3 -->
+              <g transform="translate(104, 0)">
+                <rect x="8" y="45" width="44" height="58" rx="10" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <rect x="10" y="76" width="40" height="24" rx="4" fill="#B91C1C" stroke="#FBBF24" stroke-width="1.5"/>
+                <circle cx="30" cy="26" r="15" fill="#F3C69F" stroke="#78350F" stroke-width="1.5"/>
+                <path d="M15,20 Q30,8 45,20 Z" fill="#1C1917" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="25" cy="25" r="1.8" fill="#1F2937"/><circle cx="35" cy="25" r="1.8" fill="#1F2937"/>
+                <path d="M26,32 Q30,36 34,32" fill="none" stroke="#9F1239" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 7. SISI KANAN PANGGUNG: PEMAIN GAMELAN, GONG, KENDANG & SARON (HOTSPOT INTERAKTIF) -->
+          <g class="stage-hotspot" onclick="showInfoPopup('Musik Tradisional Gamelan', '🥁', 'Gong, Kendang & Saron', 'Di sisi kanan panggung, para pemusik memainkan perangkat gamelan seperti gong besar yang digantung, kendang, dan saron.', 'gamelan')">
+            <!-- Gawangan Gong Besar -->
+            <g transform="translate(885, 295)">
+              <rect x="8" y="0" width="10" height="145" rx="4" fill="#78350F" stroke="#451A03" stroke-width="2"/>
+              <rect x="155" y="0" width="10" height="145" rx="4" fill="#78350F" stroke="#451A03" stroke-width="2"/>
+              <rect x="0" y="0" width="173" height="14" rx="6" fill="#B45309" stroke="#FBBF24" stroke-width="2"/>
+              <!-- Dua Gong Gantung -->
+              <circle cx="58" cy="68" r="34" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+              <circle cx="58" cy="68" r="11" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+              <circle cx="122" cy="72" r="28" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+              <circle cx="122" cy="72" r="9" fill="#FBBF24" stroke="#92400E" stroke-width="2"/>
+            </g>
+
+            <!-- Pemain Kendang -->
+            <g transform="translate(835, 365)">
+              <circle cx="36" cy="22" r="15" fill="#E0A96D" stroke="#5C3A21" stroke-width="1.5"/>
+              <path d="M21,18 Q36,4 51,18 Z" fill="#78350F"/>
+              <rect x="16" y="38" width="40" height="44" rx="8" fill="#1F2937"/>
+              <!-- Kendang -->
+              <ellipse cx="22" cy="76" rx="34" ry="15" transform="rotate(-12 22 76)" fill="#92400E" stroke="#FBBF24" stroke-width="2"/>
+            </g>
+
+            <!-- Pemain Saron -->
+            <g transform="translate(965, 375)">
+              <circle cx="35" cy="20" r="15" fill="#E0A96D" stroke="#5C3A21" stroke-width="1.5"/>
+              <path d="M20,16 Q35,2 50,16 Z" fill="#78350F"/>
+              <rect x="15" y="36" width="40" height="42" rx="8" fill="#1F2937"/>
+              <!-- Rancak Saron -->
+              <rect x="-15" y="68" width="105" height="22" rx="6" fill="#92400E" stroke="#FBBF24" stroke-width="2"/>
+              <rect x="-8" y="63" width="90" height="7" rx="2" fill="#FBBF24"/>
+            </g>
+          </g>
+
+          <!-- 8. EMPAT ANAK SD NUSANTARA DI BAGIAN DEPAN PANGGUNG (HOTSPOT INTERAKTIF) -->
+          <g class="stage-hotspot" onclick="playClapSequence(4); showInfoPopup('Generasi Pelestari Budaya', '🇮🇩', 'Siswa SD Nusantara', 'Anak-anak Indonesia mengenakan pakaian adat dari berbagai daerah (Jawa, Minangkabau, Melayu) dengan penuh kebanggaan!', 'clap')">
+            <!-- Anak 1: Laki-laki Jawa (Beskap Lurik & Blangkon) -->
+            <g transform="translate(310, 465)">
+              <rect x="16" y="54" width="58" height="85" rx="12" fill="#78350F" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="30" y1="54" x2="30" y2="138" stroke="#D97706" stroke-width="2"/>
+              <line x1="45" y1="54" x2="45" y2="138" stroke="#D97706" stroke-width="2"/>
+              <line x1="60" y1="54" x2="60" y2="138" stroke="#D97706" stroke-width="2"/>
+              <circle cx="45" cy="30" r="24" fill="#F3C69F" stroke="#78350F" stroke-width="2"/>
+              <path d="M21,24 Q45,2 69,24 Z" fill="#92400E" stroke="#FBBF24" stroke-width="2"/>
+              <circle cx="37" cy="29" r="2.5" fill="#1F2937"/><circle cx="53" cy="29" r="2.5" fill="#1F2937"/>
+              <path d="M38,39 Q45,46 52,39" fill="none" stroke="#9F1239" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Anak 2: Perempuan Kebaya Pink & Sanggul Bunga -->
+            <g transform="translate(425, 475)">
+              <rect x="16" y="50" width="54" height="80" rx="12" fill="#F472B6" stroke="#FDE68A" stroke-width="2"/>
+              <circle cx="43" cy="28" r="22" fill="#F3C69F" stroke="#78350F" stroke-width="2"/>
+              <path d="M21,24 Q43,4 65,24 Z" fill="#1F2937"/>
+              <circle cx="22" cy="18" r="7" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.5"/>
+              <circle cx="36" cy="27" r="2.3" fill="#1F2937"/><circle cx="50" cy="27" r="2.3" fill="#1F2937"/>
+              <path d="M37,36 Q43,42 49,36" fill="none" stroke="#9F1239" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Anak 3: Perempuan Minangkabau (Baju Kurung Merah & Tanduak) -->
+            <g transform="translate(650, 468)">
+              <rect x="16" y="54" width="56" height="82" rx="12" fill="#DC2626" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="44" cy="32" r="22" fill="#F3C69F" stroke="#78350F" stroke-width="2"/>
+              <!-- Tanduak Minangkabau -->
+              <path d="M12,12 L44,22 L76,12 L64,34 L24,34 Z" fill="#DC2626" stroke="#FBBF24" stroke-width="2.5"/>
+              <circle cx="37" cy="31" r="2.3" fill="#1F2937"/><circle cx="51" cy="31" r="2.3" fill="#1F2937"/>
+              <path d="M38,40 Q44,46 50,40" fill="none" stroke="#9F1239" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+
+            <!-- Anak 4: Laki-laki Melayu (Teluk Belanga Hitam & Peci) -->
+            <g transform="translate(765, 465)">
+              <rect x="16" y="54" width="58" height="85" rx="12" fill="#1F2937" stroke="#FBBF24" stroke-width="2"/>
+              <rect x="16" y="96" width="58" height="16" fill="#F59E0B"/>
+              <circle cx="45" cy="30" r="24" fill="#E0A96D" stroke="#78350F" stroke-width="2"/>
+              <!-- Peci Hitam -->
+              <rect x="24" y="2" width="42" height="18" rx="4" fill="#111827" stroke="#F59E0B" stroke-width="1.5"/>
+              <circle cx="37" cy="29" r="2.5" fill="#1F2937"/><circle cx="53" cy="29" r="2.5" fill="#1F2937"/>
+              <path d="M38,39 Q45,46 52,39" fill="none" stroke="#9F1239" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- 9. BINGKAI UKIRAN KAYU NUSANTARA & BENDERA SEGITIGA FESTIVE -->
+          <!-- Pilar Ukiran Kayu Kiri & Kanan -->
+          <rect x="0" y="0" width="62" height="675" fill="url(#woodCarveGrad)" stroke="#451A03" stroke-width="3"/>
+          <rect x="0" y="0" width="62" height="675" fill="url(#woodFloralPattern)"/>
+          <rect x="1138" y="0" width="62" height="675" fill="url(#woodCarveGrad)" stroke="#451A03" stroke-width="3"/>
+          <rect x="1138" y="0" width="62" height="675" fill="url(#woodFloralPattern)"/>
+          <!-- Balok Ukiran Kayu Atas -->
+          <rect x="0" y="0" width="1200" height="58" fill="url(#woodCarveGrad)" stroke="#451A03" stroke-width="3"/>
+          <rect x="0" y="0" width="1200" height="58" fill="url(#woodFloralPattern)"/>
+
+          <!-- Tirai Lengkungan Merah & Emas Atas -->
+          <path d="M58,56 Q220,125 380,56 Q600,125 820,56 Q980,125 1142,56 L1142,45 L58,45 Z" fill="#9F1239" stroke="#F59E0B" stroke-width="3"/>
+
+          <!-- Tali Bendera Segitiga Warna-Warni (Kiri & Kanan) -->
+          <g stroke="#451A03" stroke-width="1.5">
+            <polygon points="85,68 112,75 94,102" fill="#EF4444"/>
+            <polygon points="122,78 148,84 132,110" fill="#FBBF24"/>
+            <polygon points="158,86 184,90 169,116" fill="#3B82F6"/>
+            <polygon points="194,92 220,94 206,120" fill="#10B981"/>
+
+            <polygon points="1115,68 1088,75 1106,102" fill="#EF4444"/>
+            <polygon points="1078,78 1052,84 1068,110" fill="#FBBF24"/>
+            <polygon points="1042,86 1016,90 1031,116" fill="#3B82F6"/>
+            <polygon points="1006,92 980,94 994,120" fill="#10B981"/>
+          </g>
+
+          <!-- Lampu Sorot Gantung Kiri & Kanan -->
+          <g transform="translate(185, 92) rotate(22)">
+            <rect x="0" y="0" width="24" height="30" rx="5" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
+            <ellipse cx="12" cy="30" rx="11" ry="4" fill="#FEF08A"/>
+          </g>
+          <g transform="translate(990, 92) rotate(-22)">
+            <rect x="0" y="0" width="24" height="30" rx="5" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
+            <ellipse cx="12" cy="30" rx="11" ry="4" fill="#FEF08A"/>
+          </g>
+
+          <!-- Bunga Sudut Kiri Bawah & Kanan Bawah -->
+          <g transform="translate(55, 610)">
+            <circle cx="0" cy="0" r="24" fill="#F43F5E" stroke="#881337" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="8" fill="#FBBF24"/>
+            <ellipse cx="26" cy="8" rx="16" ry="8" fill="#10B981" stroke="#065F46" stroke-width="2"/>
+          </g>
+          <g transform="translate(1145, 610)">
+            <circle cx="0" cy="0" r="24" fill="#F43F5E" stroke="#881337" stroke-width="2.5"/>
+            <circle cx="0" cy="0" r="8" fill="#FBBF24"/>
+            <ellipse cx="-26" cy="8" rx="16" ry="8" fill="#10B981" stroke="#065F46" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Konten Slide / Cut Dinamis di Atas Panggung Nusantara -->
+      <div id="slideContent" class="flex-1 flex flex-col items-center justify-between p-4 sm:p-6 md:p-7 relative z-10 pointer-events-none slide-enter">
+        <!-- Diisi secara dinamis oleh JavaScript sesuai Cut 1 - 8 -->
+      </div>
+
+      <!-- Kotak Teks Narasi / Subtitle di Bagian Bawah Layar Video -->
+      <div class="relative z-20 px-3 sm:px-6 pb-3">
+        <div class="bg-rose-950/90 backdrop-blur-sm text-amber-50 px-4 py-2.5 rounded-2xl border-2 border-amber-400/80 shadow-lg flex items-start sm:items-center gap-3">
+          <button onclick="replayNarration()" title="Ulangi Suara Narasi"
+            class="shrink-0 w-8 h-8 rounded-full bg-amber-400 hover:bg-amber-300 text-rose-950 flex items-center justify-center font-bold text-sm shadow transition">
+            🔊
+          </button>
+          <p id="narrationText" class="text-xs sm:text-sm md:text-base leading-snug text-amber-50 font-medium">
+            "Halo, teman-teman! Hari ini kita akan mengenal kekayaan seni pertunjukan yang ada di Indonesia."
+          </p>
+        </div>
+      </div>
+
+      <!-- Pop-up Modal Info Interaktif (Saat elemen pada layar diklik) -->
+      <div id="infoPopup" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeInfoPopup(event)">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl transform transition-all scale-100" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between mb-3">
+            <span id="popupBadge" class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold uppercase tracking-wider">
+              Info Budaya
+            </span>
+            <button onclick="hideInfoPopup()" class="w-8 h-8 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold flex items-center justify-center">
+              ✕
+            </button>
+          </div>
+          <div id="popupIcon" class="text-5xl text-center my-2">🎭</div>
+          <h3 id="popupTitle" class="text-xl sm:text-2xl font-bold text-rose-900 text-center mb-2">Judul Info</h3>
+          <p id="popupDesc" class="text-sm sm:text-base text-gray-700 text-center leading-relaxed mb-5">
+            Deskripsi penjelasan ramah anak.
+          </p>
+          <button onclick="hideInfoPopup()" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-500 hover:to-teal-600 text-white font-bold shadow-md transition">
+            Mengerti! 👍
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Kontrol Pemutar Video & Progress Timeline -->
+    <footer class="bg-rose-950 text-amber-50 px-4 py-3 sm:px-6 border-t-2 border-amber-400 flex flex-col gap-2.5">
+      
+      <!-- Timeline Segmen 8 Cut -->
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-amber-200/90 font-semibold">
+          <span id="slideTitleIndicator">Cut 1: Opening Title</span>
+          <span>
+            <span id="currentTimeDisplay">00:00</span> / <span id="totalTimeDisplay">04:30</span>
+          </span>
+        </div>
+
+        <!-- Bar Segmen Klikable -->
+        <div id="timelineSegments" class="grid grid-cols-8 gap-1.5 h-3 w-full cursor-pointer" title="Klik bagian timeline untuk melompat ke slide tertentu">
+          <!-- 8 segmen dibuat oleh JS -->
+        </div>
+      </div>
+
+      <!-- Tombol Kontrol Pemutar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div class="flex items-center gap-2">
+          <!-- Tombol Sebelumnya -->
+          <button id="btnPrev" onclick="prevSlide()"
+            class="px-3 py-2 rounded-xl bg-rose-800 hover:bg-rose-700 disabled:opacity-40 text-amber-100 font-bold text-xs sm:text-sm flex items-center gap-1 transition shadow">
+            ⏮ <span class="hidden sm:inline">Sebelumnya</span>
+          </button>
+
+          <!-- Tombol Play / Pause Utama -->
+          <button id="btnPlayPause" onclick="togglePlayPause()"
+            class="px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-rose-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition">
+            <span id="playPauseIcon">▶</span>
+            <span id="playPauseLabel">Putar Video</span>
+          </button>
+
+          <!-- Tombol Selanjutnya -->
+          <button id="btnNext" onclick="nextSlide()"
+            class="px-3 py-2 rounded-xl bg-rose-800 hover:bg-rose-700 disabled:opacity-40 text-amber-100 font-bold text-xs sm:text-sm flex items-center gap-1 transition shadow">
+            <span class="hidden sm:inline">Selanjutnya</span> ⏭
+          </button>
+        </div>
+
+        <!-- Navigasi Cepat Daftar Cut (Pilihan Slide) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto max-w-full py-1">
+          <span class="text-[11px] text-amber-300 font-bold mr-1 hidden md:inline">Pilih Cut:</span>
+          <div id="quickCutButtons" class="flex items-center gap-1">
+            <!-- Tombol 1-8 dibuat oleh JS -->
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA 8 CUT / SLIDE SESUAI STORYLINE MEDIA PEMBELAJARAN MULTIMEDIA
+    // =========================================================================
+    const SLIDES = [
+      {
+        id: 1,
+        title: "Opening Title",
+        duration: 20,
+        narration: "Halo, teman-teman! Hari ini kita akan mengenal kekayaan seni pertunjukan yang ada di Indonesia."
+      },
+      {
+        id: 2,
+        title: "Apersepsi dan Pengantar Materi",
+        duration: 30,
+        narration: "Coba ingat, apakah kalian pernah melihat orang menari di acara daerah, menonton wayang, atau mendengar musik gamelan? Semua itu merupakan contoh seni pertunjukan. Setiap daerah memiliki kesenian yang unik."
+      },
+      {
+        id: 3,
+        title: "Pengertian Seni Pertunjukan",
+        duration: 35,
+        narration: "Seni pertunjukan merupakan karya seni yang dinikmati dengan cara menyaksikan penampilannya secara langsung atau melalui rekaman. Seni pertunjukan dapat menggunakan gerakan tubuh, suara, musik, maupun cerita."
+      },
+      {
+        id: 4,
+        title: "Contoh Seni Pertunjukan Indonesia",
+        duration: 55,
+        narration: "Contoh pertama adalah tari tradisional, seperti Tari Saman yang dilakukan secara berkelompok dengan gerakan kompak. Kedua, wayang kulit, yaitu pertunjukan boneka kulit yang dimainkan oleh dalang. Ketiga, musik tradisional, misalnya gamelan yang dimainkan dengan berbagai alat musik daerah."
+      },
+      {
+        id: 5,
+        title: "Kuis Interaktif",
+        duration: 35,
+        narration: "Sekarang, ayo kita bermain kuis! Pilih satu jawaban yang paling tepat. Pertunjukan yang menggunakan boneka kulit dan dimainkan oleh seorang dalang disebut apa? Klik jawabanmu."
+      },
+      {
+        id: 6,
+        title: "Respon Jawaban Benar & Salah",
+        duration: 35,
+        narration: "Bagus sekali! Kamu sudah memahami contoh seni pertunjukan Indonesia." // Dinamis sesuai jawaban
+      },
+      {
+        id: 7,
+        title: "Simpulan",
+        duration: 35,
+        narration: "Jadi, seni pertunjukan adalah karya seni yang ditampilkan untuk dinikmati penonton. Contohnya antara lain tari tradisional, wayang kulit, dan musik tradisional. Kesenian tersebut merupakan kekayaan budaya Indonesia yang perlu kita kenal dan lestarikan."
+      },
+      {
+        id: 8,
+        title: "Penutup",
+        duration: 25,
+        narration: "Sampai di sini pembelajaran kita hari ini. Terima kasih sudah mengikuti kegiatan dengan baik. Jangan lupa menghargai dan ikut melestarikan seni budaya Indonesia. Sampai jumpa!"
+      }
+    ];
+
+    // Total durasi = 270 detik (4 menit 30 detik sesuai dokumen storyline)
+    const TOTAL_VIDEO_SECONDS = SLIDES.reduce((acc, s) => acc + s.duration, 0);
+
+    // State Aplikasi
+    let currentSlideIndex = 0;
+    let isPlaying = false;
+    let slideElapsed = 0; // detik berjalan pada slide aktif
+    let timerInterval = null;
+    let quizChoice = null; // 'A', 'B', atau 'C'
+    let blencongLit = true; // status lampu blencong pada wayang kulit
+
+    // State Audio
+    let voEnabled = true;
+    let musicEnabled = true;
+    let audioCtx = null;
+    let musicLoopTimer = null;
+    let musicNoteIndex = 0;
+
+    // =========================================================================
+    // WEB AUDIO API: MUSIK LATAR GAMELAN & EFEK SUARA INTERAKTIF
+    // =========================================================================
+    function initAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Nada tangga nada Slendro / Pelog ceria (Hz)
+    const GAMELAN_SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
+    const MELODY_PATTERN = [0, 2, 3, 4, 3, 2, 1, 2, 4, 5, 4, 3, 2, 1, 0, 2];
+
+    function playGamelanTone(freq, duration = 0.6, volume = 0.045, type = 'sine') {
+      if (!audioCtx) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const harmonic = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        // Harmonik logam gamelan halus
+        harmonic.type = 'triangle';
+        harmonic.frequency.setValueAtTime(freq * 2.01, now);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        harmonic.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now);
+        harmonic.start(now);
+        osc.stop(now + duration);
+        harmonic.stop(now + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir sebelum interaksi
+      }
+    }
+
+    // Efek suara tepuk tangan ritmis (Tari Saman & Penutup)
+    function playClapSequence(count = 4) {
+      initAudioContext();
+      if (!audioCtx) return;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          try {
+            const now = audioCtx.currentTime;
+            const bufferSize = audioCtx.sampleRate * 0.09;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let j = 0; j < bufferSize; j++) {
+              data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (audioCtx.sampleRate * 0.025));
+            }
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1100 + (i % 2) * 250;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.28, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(now);
+          } catch (e) {}
+        }, i * 160);
+      }
+    }
+
+    // Efek suara klik / apresiasi / coba lagi
+    function playClickSfx() {
+      initAudioContext();
+      playGamelanTone(523.25, 0.25, 0.07, 'triangle');
+    }
+
+    function playSuccessSfx() {
+      initAudioContext();
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playGamelanTone(n, 0.45, 0.09, 'triangle'), idx * 120);
+      });
+    }
+
+    function playGentleTryAgainSfx() {
+      initAudioContext();
+      playGamelanTone(392.00, 0.35, 0.07, 'sine');
+      setTimeout(() => playGamelanTone(329.63, 0.45, 0.07, 'sine'), 180);
+    }
+
+    function startBackgroundMusic() {
+      if (!musicEnabled) return;
+      initAudioContext();
+      stopBackgroundMusic();
+      musicLoopTimer = setInterval(() => {
+        if (!musicEnabled || !isPlaying) return;
+        const noteIdx = MELODY_PATTERN[musicNoteIndex % MELODY_PATTERN.length];
+        const freq = GAMELAN_SCALE[noteIdx];
+        playGamelanTone(freq, 0.75, 0.032, 'sine');
+        // Tambah suara gong lembut tiap 8 ketukan
+        if (musicNoteIndex % 8 === 0) {
+          playGamelanTone(130.81, 1.4, 0.045, 'sine');
+        }
+        musicNoteIndex++;
+      }, 520);
+    }
+
+    function stopBackgroundMusic() {
+      if (musicLoopTimer) {
+        clearInterval(musicLoopTimer);
+        musicLoopTimer = null;
+      }
+    }
+
+    function toggleBackgroundMusic() {
+      musicEnabled = !musicEnabled;
+      document.getElementById('iconMusic').textContent = musicEnabled ? '🎵' : '🔇';
+      document.getElementById('labelMusic').textContent = musicEnabled ? 'Musik ON' : 'Musik OFF';
+      if (musicEnabled && isPlaying) {
+        startBackgroundMusic();
+      } else {
+        stopBackgroundMusic();
+      }
+    }
+
+    // =========================================================================
+    // WEB SPEECH API: NARASI SUARA (VOICE OVER BAHASA INDONESIA)
+    // =========================================================================
+    function speakNarration(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!voEnabled) return;
+
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'id-ID';
+        utterance.rate = 0.96; // Sedikit lebih jelas untuk siswa SD
+        utterance.pitch = 1.08; // Nada ramah dan ceria
+
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+        if (idVoice) {
+          utterance.voice = idVoice;
+        }
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {}
+    }
+
+    function toggleVoiceOver() {
+      voEnabled = !voEnabled;
+      document.getElementById('iconVO').textContent = voEnabled ? '🗣️' : '🔕';
+      document.getElementById('labelVO').textContent = voEnabled ? 'Narasi ON' : 'Narasi OFF';
+      if (!voEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else if (voEnabled) {
+        speakNarration(getActiveNarrationText());
+      }
+    }
+
+    function replayNarration() {
+      initAudioContext();
+      speakNarration(getActiveNarrationText());
+    }
+
+    function getActiveNarrationText() {
+      if (currentSlideIndex === 5) { // Cut 6
+        if (quizChoice === 'B') {
+          return "Bagus sekali! Kamu sudah memahami contoh seni pertunjukan Indonesia.";
+        } else {
+          return "Tidak apa-apa, tetap semangat. Mari ingat kembali materi tentang wayang kulit, lalu coba lagi.";
+        }
+      }
+      return SLIDES[currentSlideIndex].narration;
+    }
+
+    // =========================================================================
+    // KONTROL PEMUTAR VIDEO & TIMELINE
+    // =========================================================================
+    function togglePlayPause() {
+      initAudioContext();
+      if (isPlaying) {
+        pauseVideo();
+      } else {
+        playVideo();
+      }
+    }
+
+    function playVideo() {
+      initAudioContext();
+      isPlaying = true;
+      updatePlayPauseUI();
+      if (musicEnabled) startBackgroundMusic();
+      speakNarration(getActiveNarrationText());
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPlaying) return;
+        const currentSlide = SLIDES[currentSlideIndex];
+        slideElapsed += 0.25;
+
+        if (slideElapsed >= currentSlide.duration) {
+          // Otomatis lanjut ke slide berikutnya (kecuali saat di kuis belum jawab, tetap beri kesempatan klik atau lanjut)
+          if (currentSlideIndex < SLIDES.length - 1) {
+            goToSlide(currentSlideIndex + 1, true);
+          } else {
+            // Selesai di Cut 8
+            pauseVideo();
+            slideElapsed = currentSlide.duration;
+          }
+        }
+        updateTimelineUI();
+      }, 250);
+    }
+
+    function pauseVideo() {
+      isPlaying = false;
+      updatePlayPauseUI();
+      stopBackgroundMusic();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updatePlayPauseUI() {
+      const icon = document.getElementById('playPauseIcon');
+      const label = document.getElementById('playPauseLabel');
+      if (isPlaying) {
+        icon.textContent = '⏸';
+        label.textContent = 'Jeda';
+      } else {
+        icon.textContent = '▶';
+        label.textContent = 'Putar Video';
+      }
+    }
+
+    function goToSlide(index, autoFromPlay = false) {
+      if (index < 0 || index >= SLIDES.length) return;
+      currentSlideIndex = index;
+      slideElapsed = 0;
+
+      // Jika masuk ke Cut 6 secara manual tanpa memilih jawaban sebelumnya, default ke contoh benar agar jelas
+      if (currentSlideIndex === 5 && !quizChoice) {
+        quizChoice = 'B';
+      }
+
+      renderSlide();
+      updateTimelineUI();
+
+      if (isPlaying || autoFromPlay) {
+        speakNarration(getActiveNarrationText());
+        if (musicEnabled && !musicLoopTimer) startBackgroundMusic();
+      }
+    }
+
+    function nextSlide() {
+      initAudioContext();
+      playClickSfx();
+      if (currentSlideIndex < SLIDES.length - 1) {
+        goToSlide(currentSlideIndex + 1, isPlaying);
+      }
+    }
+
+    function prevSlide() {
+      initAudioContext();
+      playClickSfx();
+      if (currentSlideIndex > 0) {
+        goToSlide(currentSlideIndex - 1, isPlaying);
+      }
+    }
+
+    function startLearningFromCut1() {
+      initAudioContext();
+      playSuccessSfx();
+      isPlaying = true;
+      updatePlayPauseUI();
+      goToSlide(1, true);
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isPlaying) return;
+        const currentSlide = SLIDES[currentSlideIndex];
+        slideElapsed += 0.25;
+        if (slideElapsed >= currentSlide.duration) {
+          if (currentSlideIndex < SLIDES.length - 1) {
+            goToSlide(currentSlideIndex + 1, true);
+          } else {
+            pauseVideo();
+            slideElapsed = currentSlide.duration;
+          }
+        }
+        updateTimelineUI();
+      }, 250);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimelineUI() {
+      const slide = SLIDES[currentSlideIndex];
+      document.getElementById('cutBadge').textContent = `Cut ${slide.id} / ${SLIDES.length}`;
+      document.getElementById('slideTitleIndicator').textContent = `Cut ${slide.id}: ${slide.title}`;
+
+      // Hitung akumulasi waktu
+      let elapsedBefore = 0;
+      for (let i = 0; i < currentSlideIndex; i++) {
+        elapsedBefore += SLIDES[i].duration;
+      }
+      const totalElapsed = Math.min(TOTAL_VIDEO_SECONDS, elapsedBefore + slideElapsed);
+      document.getElementById('currentTimeDisplay').textContent = formatTime(totalElapsed);
+      document.getElementById('totalTimeDisplay').textContent = formatTime(TOTAL_VIDEO_SECONDS);
+
+      // Update tombol prev/next
+      document.getElementById('btnPrev').disabled = currentSlideIndex === 0;
+      document.getElementById('btnNext').disabled = currentSlideIndex === SLIDES.length - 1;
+
+      // Update progress segment bars
+      SLIDES.forEach((s, idx) => {
+        const fillEl = document.getElementById(`seg-fill-${idx}`);
+        if (!fillEl) return;
+        if (idx < currentSlideIndex) {
+          fillEl.style.width = '100%';
+        } else if (idx === currentSlideIndex) {
+          const pct = Math.min(100, (slideElapsed / s.duration) * 100);
+          fillEl.style.width = `${pct}%`;
+        } else {
+          fillEl.style.width = '0%';
+        }
+
+        const quickBtn = document.getElementById(`quick-cut-${idx}`);
+        if (quickBtn) {
+          if (idx === currentSlideIndex) {
+            quickBtn.className = 'w-6 h-6 rounded-lg bg-amber-400 text-rose-950 font-extrabold text-xs shadow scale-110 transition';
+          } else if (idx < currentSlideIndex) {
+            quickBtn.className = 'w-6 h-6 rounded-lg bg-teal-600 text-white font-bold text-xs hover:bg-teal-500 transition';
+          } else {
+            quickBtn.className = 'w-6 h-6 rounded-lg bg-rose-800 text-amber-200 font-bold text-xs hover:bg-rose-700 transition';
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // POP-UP INTERAKTIF SAAT ELEMEN DIKLIK
+    // =========================================================================
+    function showInfoPopup(badge, icon, title, desc, soundType = 'click') {
+      initAudioContext();
+      if (soundType === 'clap') playClapSequence(4);
+      else if (soundType === 'gamelan') {
+        playGamelanTone(261.63, 0.5, 0.08);
+        setTimeout(() => playGamelanTone(329.63, 0.5, 0.08), 140);
+        setTimeout(() => playGamelanTone(392.00, 0.6, 0.08), 280);
+        setTimeout(() => playGamelanTone(523.25, 0.8, 0.09), 420);
+      } else {
+        playClickSfx();
+      }
+
+      document.getElementById('popupBadge').textContent = badge;
+      document.getElementById('popupIcon').textContent = icon;
+      document.getElementById('popupTitle').textContent = title;
+      document.getElementById('popupDesc').textContent = desc;
+      document.getElementById('infoPopup').classList.remove('hidden');
+
+      if (voEnabled) {
+        speakNarration(`${title}. ${desc}`);
+      }
+    }
+
+    function hideInfoPopup() {
+      document.getElementById('infoPopup').classList.add('hidden');
+    }
+
+    function closeInfoPopup(e) {
+      if (e.target.id === 'infoPopup') {
+        hideInfoPopup();
+      }
+    }
+
+    // =========================================================================
+    // LOGIKA KUIS INTERAKTIF (CUT 5 & CUT 6)
+    // =========================================================================
+    function submitQuizAnswer(option) {
+      initAudioContext();
+      quizChoice = option;
+      if (option === 'B') {
+        playSuccessSfx();
+      } else {
+        playGentleTryAgainSfx();
+      }
+      goToSlide(5, isPlaying); // Pindah ke Cut 6 (index 5)
+    }
+
+    // =========================================================================
+    // RENDER VISUAL INTERAKTIF UNTUK MASING-MASING CUT (1 - 8)
+    // =========================================================================
+    function updateStageCameraFocus() {
+      const svgEl = document.getElementById('nusantaraStageSvg');
+      if (!svgEl) return;
+      svgEl.classList.remove(
+        'stage-focus-full',
+        'stage-focus-soft',
+        'stage-focus-saman',
+        'stage-focus-wayang',
+        'stage-focus-gamelan',
+        'stage-focus-children'
+      );
+
+      switch (currentSlideIndex) {
+        case 0: // Cut 1: Panggung Penuh
+          svgEl.classList.add('stage-focus-full');
+          break;
+        case 1: // Cut 2: Apersepsi (Zoom lembut ke panggung)
+          svgEl.classList.add('stage-focus-soft');
+          break;
+        case 2: // Cut 3: Pengertian (Sorot tengah panggung & penonton)
+          svgEl.classList.add('stage-focus-soft');
+          break;
+        case 3: // Cut 4: Contoh Seni (Default panggung penuh agar semua contoh terlihat & bisa di-zoom)
+          svgEl.classList.add('stage-focus-full');
+          break;
+        case 4: // Cut 5: Kuis Wayang Kulit -> Kamera Zoom ke Dalang & Wayang!
+        case 5: // Cut 6: Respon Jawaban -> Fokus ke Dalang & Wayang!
+          svgEl.classList.add('stage-focus-wayang');
+          break;
+        case 6: // Cut 7: Simpulan -> Panggung Penuh
+          svgEl.classList.add('stage-focus-soft');
+          break;
+        case 7: // Cut 8: Penutup -> Kamera Zoom ke Anak-Anak Nusantara di Depan Panggung!
+          svgEl.classList.add('stage-focus-children');
+          break;
+        default:
+          svgEl.classList.add('stage-focus-full');
+      }
+    }
+
+    function focusStageArea(areaClass) {
+      const svgEl = document.getElementById('nusantaraStageSvg');
+      if (!svgEl) return;
+      svgEl.classList.remove(
+        'stage-focus-full',
+        'stage-focus-soft',
+        'stage-focus-saman',
+        'stage-focus-wayang',
+        'stage-focus-gamelan',
+        'stage-focus-children'
+      );
+      svgEl.classList.add(areaClass);
+    }
+
+    function renderSlide() {
+      const container = document.getElementById('slideContent');
+      const narrationEl = document.getElementById('narrationText');
+      narrationEl.textContent = `"${getActiveNarrationText()}"`;
+
+      updateStageCameraFocus();
+
+      // Reset animasi masuk
+      container.classList.remove('slide-enter');
+      void container.offsetWidth;
+      container.classList.add('slide-enter');
+
+      switch (currentSlideIndex) {
+        case 0: // CUT 1: OPENING TITLE (Sesuai Banner Judul & Tombol Mulai Belajar di Gambar Referensi)
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center pt-1 sm:pt-2 pointer-events-auto">
+              <!-- Pita Emas Atas -->
+              <div class="px-5 py-1 rounded-full bg-gradient-to-r from-amber-300 via-amber-200 to-amber-300 text-rose-950 text-xs sm:text-sm font-extrabold tracking-wide shadow-md border-2 border-amber-600">
+                MEDIA PEMBELAJARAN MULTIMEDIA
+              </div>
+
+              <!-- Judul Utama Bergaya Banner Nusantara -->
+              <h2 class="mt-2 text-2xl sm:text-4xl md:text-5xl font-extrabold text-amber-300 leading-tight tracking-wide"
+                  style="text-shadow: 0 3px 0 #1E3A8A, 0 -2px 0 #1E3A8A, 3px 0 0 #1E3A8A, -3px 0 0 #1E3A8A, 0 6px 12px rgba(0,0,0,0.65);">
+                MENGENAL KEKAYAAN SENI<br>
+                PERTUNJUKAN INDONESIA
+              </h2>
+
+              <!-- Pita Merah Subjudul -->
+              <div class="mt-1.5 px-5 py-1 rounded-full bg-rose-700 text-amber-50 text-xs sm:text-sm font-bold shadow-md border-2 border-amber-300">
+                Untuk Siswa Sekolah Dasar
+              </div>
+            </div>
+
+            <!-- Area Tengah Dibiarkan Terbuka agar Panggung, Saman, Dalang Wayang & Gamelan Terlihat Jelas dan Bisa Diklik! -->
+            <div class="my-auto py-2 pointer-events-auto">
+              <span class="px-3.5 py-1 rounded-full bg-rose-950/80 backdrop-blur-xs text-amber-200 text-[11px] sm:text-xs font-bold border border-amber-400/60 shadow">
+                ✨ Klik penari, dalang wayang, gamelan, atau anak-anak di panggung!
+              </span>
+            </div>
+
+            <!-- Tombol Mulai Belajar di Bawah Panggung (Persis Posisi Gambar Referensi) -->
+            <div class="pb-1 flex flex-col items-center gap-1.5 pointer-events-auto">
+              <button onclick="startLearningFromCut1()"
+                class="animate-pulse-glow px-7 py-2.5 sm:py-3 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-rose-950 font-display font-extrabold text-base sm:text-xl shadow-2xl border-3 border-amber-700 flex items-center gap-2.5 transition transform hover:scale-105">
+                <span>Mulai Belajar</span>
+                <span class="w-7 h-7 rounded-full bg-rose-700 text-white flex items-center justify-center text-xs shadow">▶</span>
+              </button>
+            </div>
+          `;
+          break;
+
+        case 1: // CUT 2: APERSEPSI DAN PENGANTAR MATERI
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center gap-3 my-auto pointer-events-auto">
+              <div class="bg-rose-950/90 backdrop-blur-sm rounded-3xl px-5 py-3.5 border-3 border-amber-400 shadow-xl max-w-2xl">
+                <span class="px-3 py-0.5 rounded-full bg-amber-400 text-rose-950 text-[11px] font-extrabold uppercase">
+                  Apersepsi & Pengantar Materi
+                </span>
+                <h2 class="text-base sm:text-2xl font-extrabold text-amber-100 mt-1.5 leading-snug">
+                  “Pernahkah kalian melihat pertunjukan tari, wayang, atau musik tradisional?”
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl">
+                <div onclick="focusStageArea('stage-focus-saman'); showInfoPopup('Pertunjukan Tari', '💃', 'Tari Tradisional Daerah', 'Lihat ke sisi kiri panggung! Penari Tari Saman dan penari kipas menampilkan gerakan kompak yang indah.', 'clap')"
+                     class="interactive-card bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-rose-500 shadow-xl flex flex-col items-center">
+                  <span class="text-3xl mb-1">💃</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-rose-950">1. Pertunjukan Tari</h3>
+                  <p class="text-[11px] text-gray-700 mt-0.5">Klik untuk sorot penari di panggung</p>
+                </div>
+
+                <div onclick="focusStageArea('stage-focus-wayang'); showInfoPopup('Pertunjukan Wayang', '🎭', 'Wayang Kulit & Dalang', 'Lihat ke tengah panggung! Dalang memainkan wayang kulit di balik kelir dengan lampu blencong.', 'click')"
+                     class="interactive-card bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-amber-500 shadow-xl flex flex-col items-center">
+                  <span class="text-3xl mb-1">🎭</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-rose-950">2. Menonton Wayang</h3>
+                  <p class="text-[11px] text-gray-700 mt-0.5">Klik untuk sorot dalang & kelir</p>
+                </div>
+
+                <div onclick="focusStageArea('stage-focus-gamelan'); showInfoPopup('Musik Gamelan', '🥁', 'Musik Tradisional Daerah', 'Lihat ke sisi kanan panggung! Para pemusik menabuh gong, kendang, dan saron secara harmonis.', 'gamelan')"
+                     class="interactive-card bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-teal-500 shadow-xl flex flex-col items-center">
+                  <span class="text-3xl mb-1">🥁</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-rose-950">3. Musik Gamelan</h3>
+                  <p class="text-[11px] text-gray-700 mt-0.5">Klik untuk sorot pemain gamelan</p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 2: // CUT 3: PENGERTIAN SENI PERTUNJUKAN
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center gap-3 my-auto pointer-events-auto">
+              <div class="bg-amber-50/95 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-4 border-amber-400 shadow-2xl max-w-3xl">
+                <span class="px-3.5 py-1 rounded-full bg-rose-900 text-amber-300 text-xs font-extrabold uppercase">
+                  Pengertian Seni Pertunjukan
+                </span>
+                <p class="text-sm sm:text-xl font-extrabold text-rose-950 leading-relaxed mt-2">
+                  “<span class="text-teal-700">Seni pertunjukan</span> adalah karya seni yang ditampilkan di hadapan penonton melalui <span class="underline decoration-amber-500 decoration-3">gerak</span>, <span class="underline decoration-rose-500 decoration-3">suara</span>, <span class="underline decoration-teal-500 decoration-3">cerita</span>, atau perpaduannya.”
+                </p>
+              </div>
+
+              <!-- 3 Penanda Unsur Interaktif di Panggung -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl">
+                <button onclick="focusStageArea('stage-focus-saman'); showInfoPopup('Unsur 1: Gerak', '🕺', 'Unsur Gerak Tubuh', 'Ditunjukkan oleh para penari di panggung yang menggerakkan tangan, kepala, dan tubuh dengan indah.', 'clap')"
+                  class="interactive-card bg-rose-950/90 hover:bg-rose-900 text-amber-50 border-2 border-amber-400 rounded-2xl p-3 flex items-center gap-3 text-left shadow-xl">
+                  <span class="w-10 h-10 rounded-xl bg-amber-400 text-rose-950 flex items-center justify-center text-xl shrink-0">🕺</span>
+                  <div>
+                    <div class="font-extrabold text-amber-300 text-sm">Penanda 1: Gerak</div>
+                    <div class="text-[11px] text-amber-100/90">Klik untuk sorot penari</div>
+                  </div>
+                </button>
+
+                <button onclick="focusStageArea('stage-focus-gamelan'); showInfoPopup('Unsur 2: Suara & Musik', '🎶', 'Unsur Suara & Musik', 'Ditunjukkan oleh alunan gamelan, gong, kendang, serta nyanyian yang mengiringi jalannya pertunjukan.', 'gamelan')"
+                  class="interactive-card bg-rose-950/90 hover:bg-rose-900 text-amber-50 border-2 border-amber-400 rounded-2xl p-3 flex items-center gap-3 text-left shadow-xl">
+                  <span class="w-10 h-10 rounded-xl bg-rose-500 text-white flex items-center justify-center text-xl shrink-0">🎶</span>
+                  <div>
+                    <div class="font-extrabold text-amber-300 text-sm">Penanda 2: Suara</div>
+                    <div class="text-[11px] text-amber-100/90">Klik untuk sorot gamelan</div>
+                  </div>
+                </button>
+
+                <button onclick="focusStageArea('stage-focus-wayang'); showInfoPopup('Unsur 3: Cerita', '📖', 'Unsur Cerita', 'Ditunjukkan oleh dalang yang membawakan kisah wayang penuh pesan kebaikan kepada para penonton.', 'click')"
+                  class="interactive-card bg-rose-950/90 hover:bg-rose-900 text-amber-50 border-2 border-amber-400 rounded-2xl p-3 flex items-center gap-3 text-left shadow-xl">
+                  <span class="w-10 h-10 rounded-xl bg-teal-500 text-white flex items-center justify-center text-xl shrink-0">📖</span>
+                  <div>
+                    <div class="font-extrabold text-amber-300 text-sm">Penanda 3: Cerita</div>
+                    <div class="text-[11px] text-amber-100/90">Klik untuk sorot dalang</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 3: // CUT 4: CONTOH SENI PERTUNJUKAN INDONESIA
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center justify-between h-full py-1 pointer-events-auto">
+              <div class="bg-rose-950/90 backdrop-blur-sm px-5 py-2 rounded-2xl border-2 border-amber-400 shadow-lg">
+                <h2 class="text-sm sm:text-xl font-extrabold text-amber-300">
+                  Tari Tradisional – Wayang Kulit – Musik Tradisional
+                </h2>
+                <p class="text-[11px] text-amber-100">Klik tombol di bawah untuk mengarahkan sorotan panggung & mencoba suaranya!</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-4xl mt-auto">
+                <div class="bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-rose-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h3 class="text-base font-extrabold text-rose-950">1. Tari Saman (Aceh)</h3>
+                    <p class="text-xs text-gray-700 mt-1">Dilakukan secara berkelompok dengan gerakan kompak dan tepukan tangan.</p>
+                  </div>
+                  <button onclick="focusStageArea('stage-focus-saman'); playClapSequence(5); showInfoPopup('Tari Saman (Aceh)', '👏', 'Tari Saman', 'Tari Saman dilakukan duduk berbaris rapat dengan gerakan tangan dan tepukan yang sangat kompak!', 'clap')"
+                    class="mt-2.5 w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow transition">
+                    👏 Sorot Tari Saman
+                  </button>
+                </div>
+
+                <div class="bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-amber-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h3 class="text-base font-extrabold text-rose-950">2. Wayang Kulit</h3>
+                    <p class="text-xs text-gray-700 mt-1">Pertunjukan boneka kulit yang dimainkan oleh seorang dalang di balik kelir.</p>
+                  </div>
+                  <button onclick="focusStageArea('stage-focus-wayang'); showInfoPopup('Wayang Kulit', '🎭', 'Dalang & Wayang Kulit', 'Dalang memainkan tokoh-tokoh wayang kulit dan menceritakan kisah seru di depan layar kelir.', 'click')"
+                    class="mt-2.5 w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-rose-950 text-xs font-extrabold shadow transition">
+                    💡 Sorot Wayang Kulit
+                  </button>
+                </div>
+
+                <div class="bg-amber-50/95 backdrop-blur-xs rounded-2xl p-3.5 border-3 border-teal-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <h3 class="text-base font-extrabold text-rose-950">3. Musik Gamelan</h3>
+                    <p class="text-xs text-gray-700 mt-1">Dimainkan bersama-sama menggunakan gong, kendang, saron, dan alat musik daerah.</p>
+                  </div>
+                  <button onclick="focusStageArea('stage-focus-gamelan'); showInfoPopup('Musik Tradisional', '🔔', 'Alunan Gamelan', 'Dengarkan harmoni nada gamelan Nusantara yang dimainkan di sisi kanan panggung!', 'gamelan')"
+                    class="mt-2.5 w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-extrabold shadow transition">
+                    🔔 Sorot & Bunyikan Gamelan
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 4: // CUT 5: KUIS INTERAKTIF (Dengan Latar Kelir Wayang Kulit yang Di-zoom)
+          container.innerHTML = `
+            <div class="w-full max-w-3xl flex flex-col items-center text-center my-auto pointer-events-auto">
+              <div class="bg-amber-50/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border-4 border-amber-400 shadow-2xl w-full">
+                <span class="px-4 py-1 rounded-full bg-rose-900 text-amber-300 text-xs font-extrabold uppercase tracking-wider shadow">
+                  🎯 Ayo, Uji Pemahamanmu!
+                </span>
+
+                <h2 class="text-base sm:text-2xl font-extrabold text-rose-950 leading-snug mt-3 mb-4">
+                  “Pertunjukan yang menggunakan boneka kulit dan dimainkan oleh seorang dalang disebut ...?”
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button onclick="submitQuizAnswer('A')"
+                    class="interactive-card p-3.5 rounded-2xl bg-rose-100 hover:bg-rose-200 border-3 border-rose-500 text-rose-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow">
+                    <span class="w-7 h-7 rounded-full bg-rose-700 text-white flex items-center justify-center text-xs">A</span>
+                    <span>Tari Saman</span>
+                  </button>
+
+                  <button onclick="submitQuizAnswer('B')"
+                    class="interactive-card p-3.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-3 border-amber-500 text-rose-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow">
+                    <span class="w-7 h-7 rounded-full bg-amber-500 text-rose-950 flex items-center justify-center text-xs">B</span>
+                    <span>Wayang kulit</span>
+                  </button>
+
+                  <button onclick="submitQuizAnswer('C')"
+                    class="interactive-card p-3.5 rounded-2xl bg-teal-100 hover:bg-teal-200 border-3 border-teal-500 text-rose-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow">
+                    <span class="w-7 h-7 rounded-full bg-teal-700 text-white flex items-center justify-center text-xs">C</span>
+                    <span>Gamelan</span>
+                  </button>
+                </div>
+
+                <p class="text-xs text-rose-900/80 font-bold mt-3">
+                  👆 Perhatikan gambar dalang & kelir di belakang, lalu klik jawabanmu!
+                </p>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 5: // CUT 6: RESPON JAWABAN BENAR DAN SALAH
+          const isCorrect = quizChoice === 'B';
+          if (isCorrect) {
+            container.innerHTML = `
+              <div class="w-full max-w-2xl flex flex-col items-center text-center my-auto pointer-events-auto">
+                <div class="bg-emerald-50/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 border-4 border-emerald-500 shadow-2xl w-full">
+                  <div class="flex justify-center gap-3 text-4xl mb-2">
+                    <span class="animate-star">⭐</span>
+                    <span class="animate-star" style="animation-delay:0.15s">🌟</span>
+                    <span class="animate-star" style="animation-delay:0.3s">⭐</span>
+                  </div>
+                  <span class="px-4 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold uppercase">
+                    Jawaban Benar (B. Wayang kulit)
+                  </span>
+                  <h2 class="text-xl sm:text-3xl font-extrabold text-emerald-950 mt-2.5">
+                    Hebat! Jawabanmu benar. 🎉
+                  </h2>
+                  <p class="text-sm sm:text-base text-emerald-900 font-bold mt-1.5">
+                    Wayang kulit dimainkan oleh dalang dengan menggunakan boneka kulit.
+                  </p>
+                  <button onclick="goToSlide(6, isPlaying)"
+                    class="mt-5 px-6 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg transition transform hover:scale-105">
+                    Lanjut ke Simpulan ➡
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="w-full max-w-2xl flex flex-col items-center text-center my-auto pointer-events-auto">
+                <div class="bg-amber-50/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 border-4 border-amber-500 shadow-2xl w-full">
+                  <div class="text-4xl mb-2 animate-float">💡</div>
+                  <span class="px-4 py-1 rounded-full bg-amber-500 text-rose-950 text-xs font-extrabold uppercase">
+                    Pilihanmu: ${quizChoice || 'A / C'}
+                  </span>
+                  <h2 class="text-xl sm:text-3xl font-extrabold text-rose-950 mt-2.5">
+                    Belum tepat, ya. Tetap semangat! 💪
+                  </h2>
+                  <p class="text-sm sm:text-base text-rose-900 font-bold mt-1.5">
+                    Coba perhatikan kembali petunjuknya. Jawaban yang benar adalah <span class="text-teal-700 underline">wayang kulit</span>.
+                  </p>
+                  <div class="mt-5 flex flex-wrap justify-center gap-3">
+                    <button onclick="goToSlide(4, isPlaying)"
+                      class="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-rose-950 font-extrabold text-sm shadow-lg transition transform hover:scale-105">
+                      🔄 Coba Jawab Lagi
+                    </button>
+                    <button onclick="goToSlide(6, isPlaying)"
+                      class="px-5 py-2.5 rounded-2xl bg-teal-700 hover:bg-teal-600 text-white font-extrabold text-sm shadow-lg transition">
+                      Lanjut ke Simpulan ➡
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          break;
+
+        case 6: // CUT 7: SIMPULAN
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center justify-between h-full py-1 pointer-events-auto">
+              <div class="bg-rose-950/90 backdrop-blur-sm rounded-2xl px-5 py-3 border-2 border-amber-400 shadow-xl max-w-3xl">
+                <span class="px-3 py-0.5 rounded-full bg-amber-400 text-rose-950 text-[11px] font-extrabold uppercase">
+                  Simpulan Pembelajaran
+                </span>
+                <h2 class="text-sm sm:text-lg font-extrabold text-amber-50 mt-1">
+                  Hari ini kita belajar: <span class="text-amber-300">pengertian seni pertunjukan, tari tradisional, wayang kulit, dan musik tradisional.</span>
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full max-w-3xl mt-auto">
+                <div onclick="focusStageArea('stage-focus-saman'); showInfoPopup('Simpulan 1', '💃', 'Tari Tradisional', 'Contohnya Tari Saman dari Aceh yang mengutamakan kekompakan gerak.', 'clap')"
+                     class="interactive-card bg-amber-50/95 rounded-2xl p-3 border-3 border-rose-500 shadow-lg flex flex-col items-center">
+                  <span class="text-2xl sm:text-3xl">💃</span>
+                  <span class="mt-1 px-2.5 py-0.5 rounded-full bg-rose-700 text-white text-[11px] sm:text-xs font-extrabold">Tari Tradisional</span>
+                </div>
+
+                <div onclick="focusStageArea('stage-focus-wayang'); showInfoPopup('Simpulan 2', '🎭', 'Wayang Kulit', 'Pertunjukan boneka kulit berisi cerita bermakna yang dimainkan dalang.', 'click')"
+                     class="interactive-card bg-amber-50/95 rounded-2xl p-3 border-3 border-amber-500 shadow-lg flex flex-col items-center">
+                  <span class="text-2xl sm:text-3xl">🎭</span>
+                  <span class="mt-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-rose-950 text-[11px] sm:text-xs font-extrabold">Wayang Kulit</span>
+                </div>
+
+                <div onclick="focusStageArea('stage-focus-gamelan'); showInfoPopup('Simpulan 3', '🥁', 'Musik Tradisional', 'Contohnya gamelan daerah yang dimainkan secara harmonis.', 'gamelan')"
+                     class="interactive-card bg-amber-50/95 rounded-2xl p-3 border-3 border-teal-500 shadow-lg flex flex-col items-center">
+                  <span class="text-2xl sm:text-3xl">🥁</span>
+                  <span class="mt-1 px-2.5 py-0.5 rounded-full bg-teal-700 text-white text-[11px] sm:text-xs font-extrabold">Musik Tradisional</span>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 7: // CUT 8: PENUTUP (Kamera Zoom ke Anak-Anak Nusantara di Depan Panggung)
+          container.innerHTML = `
+            <div class="w-full max-w-3xl flex flex-col items-center text-center justify-between h-full py-1 pointer-events-auto">
+              <div class="bg-rose-950/90 backdrop-blur-sm rounded-3xl px-6 py-4 border-3 border-amber-400 shadow-2xl">
+                <h2 class="text-xl sm:text-3xl font-extrabold text-amber-300">
+                  Terima kasih sudah belajar! 🌟
+                </h2>
+                <p class="text-sm sm:text-lg font-bold text-amber-50 mt-1">
+                  “Ayo cintai dan lestarikan seni budaya Indonesia.”
+                </p>
+              </div>
+
+              <div class="mt-auto flex flex-wrap justify-center gap-3 pb-1">
+                <button onclick="triggerClosingClap()"
+                  class="px-5 py-2.5 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-rose-950 font-extrabold text-sm sm:text-base shadow-xl border-2 border-amber-700 transition transform hover:scale-105">
+                  👏 Tepuk Tangan Bersama!
+                </button>
+                <button onclick="restartVideo()"
+                  class="px-5 py-2.5 rounded-full bg-rose-900/95 hover:bg-rose-800 text-amber-200 font-extrabold text-sm sm:text-base shadow-xl border-2 border-amber-400 transition">
+                  ↻ Ulangi dari Awal
+                </button>
+              </div>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    function triggerClosingClap() {
+      playClapSequence(6);
+      focusStageArea('stage-focus-children');
+    }
+          break;
+
+        case 6: // CUT 7: SIMPULAN
+          container.innerHTML = `
+            <div class="w-full max-w-4xl flex flex-col items-center text-center gap-4">
+              <span class="px-4 py-1 rounded-full bg-rose-900 text-amber-300 text-xs font-bold uppercase tracking-wider shadow">
+                📌 Simpulan Pembelajaran
+              </span>
+
+              <div class="bg-white rounded-3xl p-4 sm:p-5 border-3 border-amber-400 shadow max-w-3xl">
+                <h2 class="text-base sm:text-xl font-extrabold text-rose-950">
+                  Hari ini kita belajar: <span class="text-teal-700">pengertian seni pertunjukan, tari tradisional, wayang kulit, dan musik tradisional.</span>
+                </h2>
+              </div>
+
+              <!-- Rangkuman 3 Gambar Utama Interaktif -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+                <div onclick="showInfoPopup('Rangkuman 1', '💃', 'Tari Tradisional (Tari Saman)', 'Seni pertunjukan yang menonjolkan keindahan gerak tubuh secara kompak dan berirama.', 'clap')"
+                     class="interactive-card bg-white rounded-3xl p-4 border-4 border-rose-400 shadow-md flex flex-col items-center">
+                  <div class="text-5xl mb-2">💃</div>
+                  <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs sm:text-sm font-extrabold">
+                    Tari Tradisional
+                  </span>
+                  <p class="text-xs text-gray-600 mt-2 font-semibold">Contoh: Tari Saman (Aceh)</p>
+                </div>
+
+                <div onclick="showInfoPopup('Rangkuman 2', '🎭', 'Wayang Kulit', 'Pertunjukan boneka kulit berisi cerita bermakna yang dimainkan oleh dalang.', 'click')"
+                     class="interactive-card bg-white rounded-3xl p-4 border-4 border-amber-400 shadow-md flex flex-col items-center">
+                  <div class="text-5xl mb-2">🎭</div>
+                  <span class="px-3 py-1 rounded-full bg-amber-500 text-rose-950 text-xs sm:text-sm font-extrabold">
+                    Wayang Kulit
+                  </span>
+                  <p class="text-xs text-gray-600 mt-2 font-semibold">Dimainkan oleh Dalang</p>
+                </div>
+
+                <div onclick="showInfoPopup('Rangkuman 3', '🥁', 'Musik Tradisional (Gamelan)', 'Pertunjukan bunyi-bunyian harmonis dari alat musik daerah Nusantara.', 'gamelan')"
+                     class="interactive-card bg-white rounded-3xl p-4 border-4 border-teal-400 shadow-md flex flex-col items-center">
+                  <div class="text-5xl mb-2">🥁</div>
+                  <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs sm:text-sm font-extrabold">
+                    Musik Tradisional
+                  </span>
+                  <p class="text-xs text-gray-600 mt-2 font-semibold">Contoh: Gamelan Daerah</p>
+                </div>
+              </div>
+            </div>
+          `;
+          break;
+
+        case 7: // CUT 8: PENUTUP
+          container.innerHTML = `
+            <div class="w-full max-w-3xl flex flex-col items-center text-center gap-4">
+              <div class="bg-gradient-to-b from-amber-100 via-white to-teal-50 rounded-3xl p-6 sm:p-8 border-4 border-amber-400 shadow-xl w-full">
+                <!-- Ilustrasi Anak-Anak Nusantara Bertepuk Tangan -->
+                <div id="closingChildren" class="flex justify-center items-center gap-3 sm:gap-5 text-4xl sm:text-6xl mb-3">
+                  <span class="animate-float">👧🏻👏</span>
+                  <span class="animate-float" style="animation-delay:0.2s">👦🏽👏</span>
+                  <span class="animate-float" style="animation-delay:0.4s">👧🏽👏</span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-rose-950">
+                  Terima kasih sudah belajar! 🌟
+                </h2>
+                <p class="text-base sm:text-xl font-bold text-teal-800 mt-2">
+                  “Ayo cintai dan lestarikan seni budaya Indonesia.”
+                </p>
+
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                  <button onclick="triggerClosingClap()"
+                    class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-rose-950 font-extrabold text-sm sm:text-base shadow-md transition transform hover:scale-105">
+                    👏 Beri Tepuk Tangan!
+                  </button>
+                  <button onclick="restartVideo()"
+                    class="px-5 py-3 rounded-2xl bg-rose-900 hover:bg-rose-800 text-amber-200 font-extrabold text-sm sm:text-base shadow-md transition">
+                    ↻ Ulangi Video dari Awal
+                  </button>
+                </div>
+
+                <p class="text-xs text-gray-500 font-bold mt-5">
+                  Media Pembelajaran Multimedia • Penulis Naskah: Ikrimatu Rosidah
+                </p>
+              </div>
+            </div>
+          `;
+          break;
+      }
+    }
+
+    function triggerClosingClap() {
+      playClapSequence(6);
+      const el = document.getElementById('closingChildren');
+      if (el) {
+        el.classList.remove('animate-clap');
+        void el.offsetWidth;
+        el.classList.add('animate-clap');
+      }
+    }
+
+    function restartVideo() {
+      quizChoice = null;
+      goToSlide(0, false);
+      playVideo();
+    }
+
+    // =========================================================================
+    // INISIALISASI TIMELINE & TOMBOL NAVIGASI CEPAT
+    // =========================================================================
+    function initPlayerUI() {
+      const timelineContainer = document.getElementById('timelineSegments');
+      const quickButtonsContainer = document.getElementById('quickCutButtons');
+
+      timelineContainer.innerHTML = '';
+      quickButtonsContainer.innerHTML = '';
+
+      SLIDES.forEach((slide, idx) => {
+        // Segmen bar
+        const seg = document.createElement('div');
+        seg.className = 'h-full bg-rose-900 rounded-full overflow-hidden border border-amber-400/40 relative';
+        seg.title = `Cut ${slide.id}: ${slide.title} (${slide.duration} dtk)`;
+        seg.onclick = () => {
+          initAudioContext();
+          playClickSfx();
+          goToSlide(idx, isPlaying);
+        };
+
+        const fill = document.createElement('div');
+        fill.id = `seg-fill-${idx}`;
+        fill.className = 'h-full bg-gradient-to-r from-amber-400 to-teal-400 transition-all duration-200';
+        fill.style.width = '0%';
+
+        seg.appendChild(fill);
+        timelineContainer.appendChild(seg);
+
+        // Tombol nomor cut cepat
+        const btn = document.createElement('button');
+        btn.id = `quick-cut-${idx}`;
+        btn.textContent = slide.id;
+        btn.title = `Cut ${slide.id}: ${slide.title}`;
+        btn.onclick = () => {
+          initAudioContext();
+          playClickSfx();
+          goToSlide(idx, isPlaying);
+        };
+        quickButtonsContainer.appendChild(btn);
+      });
+
+      renderSlide();
+      updateTimelineUI();
+    }
+
+    // Pastikan daftar suara TTS dimuat browser
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    window.onload = function () {
+      initPlayerUI();
+    };
+  </script>
+</body>
+</html>
